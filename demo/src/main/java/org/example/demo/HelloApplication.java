@@ -4,13 +4,14 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import org.example.demo.models.Entree;
 import org.example.demo.models.MeilleurScore;
 import org.example.demo.models.Partie;
+import org.example.demo.repository.EntreeRepository;
+import org.example.demo.repository.EntreeRepositoryJdbc;
 
 import java.io.IOException;
 
@@ -26,6 +27,21 @@ public class HelloApplication extends Application {
 
         Label resultatLabel = new Label("Résultat : ");
         Label meilleurScoreLabel = new Label("Meilleur score : Aucun");
+
+        TableView<Entree> table = new TableView<>();
+
+        TableColumn<Entree, String> nomCol = new TableColumn<>("Joueur");
+        nomCol.setCellValueFactory(data ->
+                new javafx.beans.property.SimpleStringProperty(data.getValue().getNom()));
+
+        TableColumn<Entree, Number> scoreCol = new TableColumn<>("Score");
+        scoreCol.setCellValueFactory(data ->
+                new javafx.beans.property.SimpleIntegerProperty(data.getValue().getScore()));
+
+        table.getColumns().addAll(nomCol, scoreCol);
+
+        EntreeRepository repo = new EntreeRepositoryJdbc();
+        table.getItems().setAll(repo.findAll());
 
         lancerPartieBtn.setOnAction(event -> {
             String nom = nomJoueurField.getText();
@@ -49,13 +65,23 @@ public class HelloApplication extends Application {
                     "Meilleur score : " +
                             MeilleurScore.getInstance().afficher()
             );
+
+            Entree entree = new Entree(nom, score);
+
+            repo.save(entree);
+            MeilleurScore.getInstance().ajouter(nom, score);
+
         });
+
+
+
 
         VBox root = new VBox(10,
                 nomJoueurField,
                 lancerPartieBtn,
                 resultatLabel,
-                meilleurScoreLabel
+                meilleurScoreLabel,
+                table
         );
 
         root.setPadding(new Insets(20));
