@@ -10,15 +10,27 @@ import javafx.stage.Stage;
 import org.example.demo.models.Entree;
 import org.example.demo.models.MeilleurScore;
 import org.example.demo.models.Partie;
-import org.example.demo.repository.EntreeRepository;
-import org.example.demo.repository.EntreeRepositoryJdbc;
+import org.example.demo.repository.*;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class HelloApplication extends Application implements ScoreObserver{
+
+    private TableView<Entree> table;
+
+
+    @Override
+    public void onScoresChanged() {
+        table.getItems().setAll(
+                ScoreManager.getInstance().getScores()
+        );
+    }
+
 
     @Override
     public void start(Stage stage) {
+
+        table = new TableView<>();
 
         TextField nomJoueurField = new TextField();
         nomJoueurField.setPromptText("Nom du joueur");
@@ -27,8 +39,6 @@ public class HelloApplication extends Application {
 
         Label resultatLabel = new Label("Résultat : ");
         Label meilleurScoreLabel = new Label("Meilleur score : Aucun");
-
-        TableView<Entree> table = new TableView<>();
 
         TableColumn<Entree, String> nomCol = new TableColumn<>("Joueur");
         nomCol.setCellValueFactory(data ->
@@ -40,49 +50,52 @@ public class HelloApplication extends Application {
 
         table.getColumns().addAll(nomCol, scoreCol);
 
-        EntreeRepository repo = new EntreeRepositoryJdbc();
-        table.getItems().setAll(repo.findAll());
+        ScoreManager scoreManager = ScoreManager.getInstance();
+        scoreManager.addObserver(this);
+
+        onScoresChanged();
 
         lancerPartieBtn.setOnAction(event -> {
-            String nom = nomJoueurField.getText();
 
+            String nom = nomJoueurField.getText();
             if (nom.isEmpty()) {
-                resultatLabel.setText("Veuillez entrer un nom de joueur !");
+                resultatLabel.setText("Veuillez entrer un nom !");
                 return;
             }
 
-            // Simulation de la partie
             Partie partie = new Partie(1);
             int score = partie.start();
 
             resultatLabel.setText("Résultat de " + nom + " : " + score);
 
-            // Singleton
-            MeilleurScore.getInstance().ajouter(nom, score);
-
-            // Mise à jour affichage
-            meilleurScoreLabel.setText(
-                    "Meilleur score : " +
-                            MeilleurScore.getInstance().afficher()
-            );
-
             Entree entree = new Entree(nom, score);
 
-            repo.save(entree);
-            MeilleurScore.getInstance().ajouter(nom, score);
-
+            ScoreManager.getInstance().saveScore(entree);
         });
 
 
+        ComboBox<DatabaseType> dbSelector = new ComboBox<>();
+        dbSelector.getItems().addAll(DatabaseType.values());
+        dbSelector.setValue(DatabaseType.POSTGRES);
+
+        dbSelector.valueProperty().addListener((obs, oldVal, newVal) -> {
+            DatabaseManager.getInstance().setDatabase(newVal);
+
+            // recharge les scores depuis le nouveau SGBD
+            ScoreManager.getInstance().reloadScores();
+        });
 
 
         VBox root = new VBox(10,
+                new Label("Base de données :"),
+                dbSelector,
                 nomJoueurField,
                 lancerPartieBtn,
                 resultatLabel,
                 meilleurScoreLabel,
                 table
         );
+
 
         root.setPadding(new Insets(20));
 
