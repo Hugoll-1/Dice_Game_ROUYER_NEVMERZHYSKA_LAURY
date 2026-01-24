@@ -1,6 +1,8 @@
-package org.example.demo.repository;
+package org.example.demo.score;
 
 import org.example.demo.models.Entree;
+import org.example.demo.repository.DatabaseManager;
+import org.example.demo.repository.EntreeRepository;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,5 +1,7 @@
 package org.example.demo.repository;
 
+import org.example.demo.repository.config.DatabaseConfig;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;

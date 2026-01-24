@@ -1,4 +1,4 @@
-package org.example.demo.repository;
+package org.example.demo.repository.config;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;

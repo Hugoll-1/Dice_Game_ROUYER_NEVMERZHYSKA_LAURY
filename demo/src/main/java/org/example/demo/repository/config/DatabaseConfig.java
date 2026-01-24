@@ -1,5 +1,8 @@
-package org.example.demo.repository;
+package org.example.demo.repository.config;
 
+
+import org.example.demo.repository.DatabaseManager;
+import org.example.demo.repository.DatabaseType;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

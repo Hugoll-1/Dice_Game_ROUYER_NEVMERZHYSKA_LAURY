@@ -1,6 +1,7 @@
 package org.example.demo.repository;
 
 import org.example.demo.models.Entree;
+import org.example.demo.repository.config.DatabaseConfig;
 
 import java.sql.*;
 import java.util.ArrayList;
