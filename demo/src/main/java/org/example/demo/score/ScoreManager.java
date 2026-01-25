@@ -44,7 +44,7 @@ public class ScoreManager {
                 "[DB] Insertion dans : " + repo.getClass().getSimpleName()
         );
 
-        notifyObservers(); // 🔥 clé
+        notifyObservers();
     }
 
     public List<Entree> getScores() {

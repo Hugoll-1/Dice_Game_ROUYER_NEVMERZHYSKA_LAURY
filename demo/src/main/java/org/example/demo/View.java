@@ -39,7 +39,7 @@ public class View extends Application implements ScoreObserver, PartieObserver {
             scoreProgressLabel.setText("Score actuel : " + scoreTotal);
 
             if (de1 + de2 == 7) {
-                scoreProgressLabel.setText(scoreProgressLabel.getText() + " ⭐ (+10 points!)");
+                scoreProgressLabel.setText(scoreProgressLabel.getText() + " (+10 points!)");
             }
         });
 
