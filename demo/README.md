@@ -49,20 +49,14 @@ Main class: `org.example.demo.View`
 docker compose up -d
 ```
 
-Les conteneurs Postgres, MySQL et MongoDB seront démarrés (voir la section Docker ci-dessous pour les détails).
+Les conteneurs Postgres, MySQL et MongoDB seront démarrés.
 
-3) Compiler le projet avec Maven
-
-```powershell
-mvn -DskipTests package
-```
-
-4) Lancer l'application
+3Lancer l'application
 
 - Avec le JAR généré :
 
 ```powershell
-java -jar target/demo-1.0-SNAPSHOT.jar
+java -jar LauryNevmerzhytskaRouyerApp.jar
 ```
 
 - Ou via le plugin JavaFX :
