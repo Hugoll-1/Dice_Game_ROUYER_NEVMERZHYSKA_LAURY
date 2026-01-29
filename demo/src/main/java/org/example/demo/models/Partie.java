@@ -44,10 +44,6 @@ public class Partie {
             // Notifier les observateurs avec les valeurs actuelles
             notifyObservers(de.getValeur(), de2.getValeur(), this.scoreTotal, i + 1);
 
-            // Garder l'affichage console pour debug si nécessaire
-            System.out.println(de.getValeur());
-            System.out.println(de2.getValeur());
-            System.out.println("Score total: " + this.scoreTotal);
         }
         return scoreTotal;
     }

@@ -19,13 +19,7 @@ public class DatabaseManager {
 
     public void setDatabase(DatabaseType type) {
         this.currentType = type;
-
-        switch (type) {
-            case POSTGRES -> repository = new EntreeRepositoryPostgres();
-            case MYSQL    -> repository = new EntreeRepositoryMySql();
-            case SQLITE   -> repository = new EntreeRepositorySqlite();
-            case MONGO    -> repository = new EntreeRepositoryMongo();
-        }
+        this.repository = RepositoryFactory.create(type);
 
         System.out.println("[DB SWITCH] -> " + type);
     }

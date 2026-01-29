@@ -3,12 +3,8 @@ version: "3.9"
 services:
 
   app:
-    image: eclipse-temurin:21-jre
-    container_name: jeu-app
-    volumes:
-      - ./target:/app
-    working_dir: /app
-    command: java -jar jeu.jar
+    build: .
+    container_name: dice-game-app
     environment:
       DB_TYPE: postgres
       DB_URL: jdbc:postgresql://postgres:5432/jeu
