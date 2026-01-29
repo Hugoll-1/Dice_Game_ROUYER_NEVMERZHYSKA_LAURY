@@ -11,8 +11,6 @@ Une application desktop Java (JavaFX) simple pour jouer à un jeu de dés et sau
 
 "Dice Game" est une application Java (Java 21) développée avec JavaFX qui permet de lancer une partie de 10 lancers de dés, afficher le détail des lancers en temps réel et sauvegarder le score final d'un joueur dans une base de données. Pour chaque lancer, si le score est égale à 7 on ajoute 10 points. Le projet fournit des implémentations de repository pour plusieurs SGBD
 
-Main class: `org.example.demo.View`
-
 ---
 
 ## Technologies utilisées
@@ -40,12 +38,11 @@ Main class: `org.example.demo.View`
 
 1) Récupérer le projet
 
-- Ouvrir un terminal (PowerShell sur Windows) et se placer dans le dossier du projet où se trouvent `pom.xml` et `docker-compose.yml`.
+- Ouvrir un terminal et se placer dans le dossier du projet où se trouve `docker-compose.yml`.
 
 2) Lancer les services de bases
 
 ```powershell
-# Depuis la racine du projet
 docker compose up -d
 ```
 
@@ -93,7 +90,7 @@ Le projet contient un fichier `docker-compose.yml` qui démarre plusieurs servic
    - Username: `admin`
    - Password: `admin`
    - Ports exposés: `5432:5432`
-   - Script d'initialisation: `./db/postgres.sql` (monté dans `/docker-entrypoint-initdb.d/init.sql`)
+   - Script d'initialisation: `./db/LauryNevmerzhytskaRouyerBDpostgres.sql` (monté dans `/docker-entrypoint-initdb.d/init.sql`)
    - Healthcheck configuré (`pg_isready`)
 
 2) mysql
@@ -103,7 +100,7 @@ Le projet contient un fichier `docker-compose.yml` qui démarre plusieurs servic
    - Username: `admin`
    - Password: `admin` (root: `root`)
    - Ports exposés: `3306:3306`
-   - Script d'initialisation: `./db/mysql.sql`
+   - Script d'initialisation: `./db/LauryNevmerzhytskaRouyerBDmysql.sql`
 
 3) mongo
    - Image: `mongo:7`
